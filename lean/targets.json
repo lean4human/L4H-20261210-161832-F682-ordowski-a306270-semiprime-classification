@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161832-F682-ordowski-a306270-semiprime-classification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Thomas Ordowski conjectured that every semiprime greater than $4$ in OEIS A306270 belongs to OEIS A190275.\n\nPrecisely, for all primes $p\\le q$, if $pq>4$ and $pq$ belongs to A306270, then\n$$\nq=p^2-p+1.\n$$",
+          "title": "Ordowski’s conjecture on semiprimes in OEIS A306270",
+          "value": "The conjecture determines the larger prime factor from the smaller one whenever the semiprime satisfies the congruence for every base coprime to it."
+        },
+        "zh": {
+          "statement": "Thomas Ordowski 猜想，OEIS A306270 中所有大于 $4$ 的半素数都属于 OEIS A190275。\n\n具体而言，对任意素数 $p\\le q$，若 $pq>4$ 且 $pq$ 属于 A306270，则\n$$\nq=p^2-p+1.\n$$",
+          "title": "Ordowski 关于 OEIS A306270 中半素数的猜想",
+          "value": "对每个满足全称同余条件的半素数，这条猜想通过较小素因子确定较大素因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas Ordowski"
+        ],
+        "locator": "OEIS A306270, COMMENTS (%C), fourth comment, by Thomas Ordowski, 19 July 2020.",
+        "path": "README.md",
+        "prior_credit": "Thomas Ordowski posed the conjecture on 19 July 2020. Amiram Eldar reported verification up to 1063290841 on the same date. Trureturing later proved the full implication in the cited fixed Lean declaration.",
+        "revision": "394613ae53e1da0343269f3d29a790075d42b708",
+        "sha256": "7213ba051700b03a82584d4bd8d20abc33a165ffe5278a0d541b2a6b668df241"
+      },
+      "state": "preparing",
+      "target_digest": "823cefa4156c19cb53ffbdc647dbdbe9cdf07b8a042bc541ccfe81c694586fbf"
+    }
+  }
 }
