@@ -24,6 +24,30 @@
           "value": "对每个大于四且对所有与自身互素的自然数底数都满足定义同余式的半素数，这条猜想由较小素因子确定较大素因子。"
         }
       },
+      "review": {
+        "boundary_cases": "Four is excluded even though it belongs to the sequence. Nondecreasing order keeps repeated prime factors within the quantifier, and every pair with product above four is tested against the same membership hypothesis.",
+        "correspondence": {
+          "conclusion": "The larger prime factor equals the square of the smaller prime factor minus the smaller prime factor plus one.",
+          "correspondence": "The prime factors of a semiprime are unique up to order. The prescribed second factor is greater than the first for every prime first factor, so A190275 membership of the product and the displayed Lean equality are equivalent.",
+          "definitions": "A306270 requires a composite index and the defining power congruence for every natural base coprime to that index. An A190275 member is a semiprime whose larger prime factor equals the square of the smaller prime factor minus the smaller prime factor plus one.",
+          "hypotheses": "The factors are natural primes in nondecreasing order. Their product must be strictly greater than four and must satisfy the A306270 membership condition.",
+          "reviewer": "site-review-Y_X7nXKZxOwXITfsr5AIjtXKcYGPop9pTacx5JbbTJk",
+          "scope": "The frozen proposition covers Ordowski’s forward inclusion for every eligible semiprime. The same entry records the reverse inclusion in the cross-references and Eldar’s finite verification in the next comment.",
+          "source_statement": "Ordowski’s fourth comment asks whether every semiprime greater than four in A306270 belongs to A190275."
+        },
+        "dependencies": "The frozen file imports Mathlib for natural primes, coprimality and congruence. It defines A306270 membership locally and states the prime-factor equality as the proposition to prove.",
+        "domains": "The Lean index and both prime factors are natural numbers, as are all bases in the modular condition. The index and smaller factor are greater than one, so the natural subtractions in the exponent and conclusion agree with the usual integer expressions.",
+        "evidence": {
+          "audit_sha256": "abd27186ac96c44f9f607bc984610c0f2c1f54b3c775b660b7957303dc1dd37d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c36d2a9e80d82ce850c2fcf88db54b35cbe67c2c82240ac78069a5d68c492eb"
+        },
+        "nonvacuity": "The archived sequence lists six. Its ordered prime factors are two and three, and the product is greater than four, so it gives an instance satisfying the antecedent.",
+        "preparer": "site-publication-0fd55ce1d551b491b1414a31bfc1153b34e3d4d8",
+        "reviewer": "site-review-Y_X7nXKZxOwXITfsr5AIjtXKcYGPop9pTacx5JbbTJk",
+        "source_sha256": "c7b5bc33bfe7f6d3d606eadedaa34de25f2abcf5de047bc4c033340e323cd5c3",
+        "target_digest": "823cefa4156c19cb53ffbdc647dbdbe9cdf07b8a042bc541ccfe81c694586fbf"
+      },
       "source": {
         "authors": [
           "Thomas Ordowski"
@@ -34,7 +58,7 @@
         "revision": "0fd55ce1d551b491b1414a31bfc1153b34e3d4d8",
         "sha256": "c7b5bc33bfe7f6d3d606eadedaa34de25f2abcf5de047bc4c033340e323cd5c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "823cefa4156c19cb53ffbdc647dbdbe9cdf07b8a042bc541ccfe81c694586fbf"
     }
   }
