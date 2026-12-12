@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A composite natural number $k$ belongs to A306270 exactly when every natural number $b$ with $\\gcd(b,k)=1$ satisfies\n$$\nb^{k(k-1)}\\equiv 1\\pmod{k^2}.\n$$",
+      "id": "a306270-membership",
+      "lean_fragment": "def ordowskiA306270Mem (k : ℕ) : Prop :=\n  ¬k.Prime ∧ 1 < k ∧\n    ∀ b : ℕ, Nat.Coprime b k → b ^ (k * (k - 1)) ≡ 1 [MOD k ^ 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Precisely, for all primes $p\\le q$, if $pq>4$ and $pq$ belongs to A306270, then",
+      "id": "ordered-prime-factors",
+      "lean_fragment": "  ∀ p q : ℕ, p.Prime → q.Prime → p ≤ q → 4 < p * q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Precisely, for all primes $p\\le q$, if $pq>4$ and $pq$ belongs to A306270, then",
+      "id": "strict-cutoff-and-sequence-hypothesis",
+      "lean_fragment": "  ∀ p q : ℕ, p.Prime → q.Prime → p ≤ q → 4 < p * q →\n    ordowskiA306270Mem (p * q) → q = p ^ 2 - p + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thomas Ordowski conjectured that every semiprime greater than $4$ in OEIS A306270 belongs to OEIS A190275.\n\nPrecisely, for all primes $p\\le q$, if $pq>4$ and $pq$ belongs to A306270, then\n$$\nq=p^2-p+1.\n$$",
+      "id": "forward-inclusion-as-factor-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p q : ℕ, p.Prime → q.Prime → p ≤ q → 4 < p * q →\n    ordowskiA306270Mem (p * q) → q = p ^ 2 - p + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0fd55ce1d551b491b1414a31bfc1153b34e3d4d8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the full implication for all ordered pairs of natural primes, allowing equality at the outset. It keeps the strict lower cutoff and the universal congruence and expresses the required A190275 membership as an equality of prime factors.",
+      "credit": "Thomas Ordowski posed the conjecture in the fourth comment of OEIS A306270 on July nineteenth, twenty twenty. Amiram Eldar reported verification up to 1063290841 in the next comment. Trureturing later proved the full implication in the cited Lean declaration.",
+      "motivation": "The defining power congruence is a test over every natural base coprime to a composite number. For a semiprime greater than four, Ordowski asks whether this test forces the larger prime factor to be the square of the smaller prime factor minus the smaller prime factor plus one.",
+      "statement": "Thomas Ordowski conjectured that every semiprime greater than $4$ in OEIS A306270 belongs to OEIS A190275.\n\nPrecisely, for all primes $p\\le q$, if $pq>4$ and $pq$ belongs to A306270, then\n$$\nq=p^2-p+1.\n$$",
+      "title": "Ordowski’s conjecture on semiprimes in OEIS A306270"
+    },
+    "zh": {
+      "contribution": "Lean 命题对任意两个按非降序排列的自然数素因子陈述完整的单向蕴含，起初允许两素数相等。命题保留严格下界与全称同余条件，并用素因子等式表达归入 A190275 的要求。",
+      "credit": "Thomas Ordowski 于二零二零年七月十九日在 OEIS A306270 的第四条评论提出该猜想。Amiram Eldar 在下一条评论报告验证至 1063290841。Trureturing 随后在所引的固定 Lean 声明中证明了完整命题。",
+      "motivation": "A306270 的成员条件要求合数对所有与它互素的自然数底数满足同一个幂同余式。Ordowski 问，对于大于四的半素数，该条件是否强制较大素因子等于较小素因子的平方减去较小素因子再加一。",
+      "statement": "Thomas Ordowski 猜想，OEIS A306270 中所有大于 $4$ 的半素数都属于 OEIS A190275。\n\n具体而言，对任意素数 $p\\le q$，若 $pq>4$ 且 $pq$ 属于 A306270，则\n$$\nq=p^2-p+1.\n$$",
+      "title": "Ordowski 关于 OEIS A306270 中半素数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161832-F682-ordowski-a306270-semiprime-classification",
+  "review_scope": {
+    "boundary_cases": "Four is excluded even though it belongs to the sequence. Nondecreasing order keeps repeated prime factors within the quantifier, and every pair with product above four is tested against the same membership hypothesis.",
+    "correspondence": {
+      "conclusion": "The larger prime factor equals the square of the smaller prime factor minus the smaller prime factor plus one.",
+      "correspondence": "The prime factors of a semiprime are unique up to order. The prescribed second factor is greater than the first for every prime first factor, so A190275 membership of the product and the displayed Lean equality are equivalent.",
+      "definitions": "A306270 requires a composite index and the defining power congruence for every natural base coprime to that index. An A190275 member is a semiprime whose larger prime factor equals the square of the smaller prime factor minus the smaller prime factor plus one.",
+      "hypotheses": "The factors are natural primes in nondecreasing order. Their product must be strictly greater than four and must satisfy the A306270 membership condition.",
+      "reviewer": "site-review-Y_X7nXKZxOwXITfsr5AIjtXKcYGPop9pTacx5JbbTJk",
+      "scope": "The frozen proposition covers Ordowski’s forward inclusion for every eligible semiprime. The same entry records the reverse inclusion in the cross-references and Eldar’s finite verification in the next comment.",
+      "source_statement": "Ordowski’s fourth comment asks whether every semiprime greater than four in A306270 belongs to A190275."
+    },
+    "dependencies": "The frozen file imports Mathlib for natural primes, coprimality and congruence. It defines A306270 membership locally and states the prime-factor equality as the proposition to prove.",
+    "domains": "The Lean index and both prime factors are natural numbers, as are all bases in the modular condition. The index and smaller factor are greater than one, so the natural subtractions in the exponent and conclusion agree with the usual integer expressions.",
+    "nonvacuity": "The archived sequence lists six. Its ordered prime factors are two and three, and the product is greater than four, so it gives an instance satisfying the antecedent.",
+    "preparer": "site-publication-0fd55ce1d551b491b1414a31bfc1153b34e3d4d8",
+    "reviewer": "site-review-Y_X7nXKZxOwXITfsr5AIjtXKcYGPop9pTacx5JbbTJk",
+    "source_sha256": "c7b5bc33bfe7f6d3d606eadedaa34de25f2abcf5de047bc4c033340e323cd5c3",
+    "target_digest": "823cefa4156c19cb53ffbdc647dbdbe9cdf07b8a042bc541ccfe81c694586fbf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Ordowski"
+    ],
+    "locator": "OEIS A306270, COMMENTS (%C), fourth comment, by Thomas Ordowski, 19 July 2020.",
+    "path": "README.md",
+    "prior_credit": "Thomas Ordowski posed the conjecture on 19 July 2020. Amiram Eldar reported verification up to 1063290841 on the same date. Trureturing later proved the full implication in the cited fixed Lean declaration.",
+    "revision": "0fd55ce1d551b491b1414a31bfc1153b34e3d4d8",
+    "sha256": "c7b5bc33bfe7f6d3d606eadedaa34de25f2abcf5de047bc4c033340e323cd5c3"
+  },
+  "source_digest": "c7b5bc33bfe7f6d3d606eadedaa34de25f2abcf5de047bc4c033340e323cd5c3",
+  "sources": {
+    "README.md": {
+      "sha256": "c7b5bc33bfe7f6d3d606eadedaa34de25f2abcf5de047bc4c033340e323cd5c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The membership condition in OEIS A306270. -/\ndef ordowskiA306270Mem (k : ℕ) : Prop :=\n  ¬k.Prime ∧ 1 < k ∧\n    ∀ b : ℕ, Nat.Coprime b k → b ^ (k * (k - 1)) ≡ 1 [MOD k ^ 2]\n\n/-- Ordowski's conjecture identifies the larger prime factor. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p q : ℕ, p.Prime → q.Prime → p ≤ q → 4 < p * q →\n    ordowskiA306270Mem (p * q) → q = p ^ 2 - p + 1\n",
+    "state": "preparing",
+    "target_digest": "823cefa4156c19cb53ffbdc647dbdbe9cdf07b8a042bc541ccfe81c694586fbf"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one are excluded by the index bound. The exponent uses ordinary subtraction on this domain, and a base of zero is outside the coprime condition.",
+      "clause": "a306270-membership",
+      "conclusion": "For each eligible base, its power with exponent equal to the index times its predecessor is congruent to one modulo the square of the index.",
+      "definitions": "The conjunction of being greater than one and being nonprime is compositeness for a natural number. Nat.Coprime says that the greatest common divisor is one.",
+      "dependencies": "Mathlib supplies primality, coprimality and modular congruence on natural numbers. The frozen file defines sequence membership locally.",
+      "hypotheses": "For the definition to hold the index is composite, and the congruence is required for every base coprime to the index.",
+      "nonvacuity": "One is coprime to every qualifying index, and the archived sequence explicitly lists composite members such as four and six.",
+      "quantifiers": "For each natural index the definition checks every natural base, conditional on that base being coprime to the index.",
+      "scope_and_credit": "The defining congruence is the name field of A306270, an entry credited to Amiram Eldar and Thomas Ordowski. This clause supplies the membership test used by Ordowski’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal factors are permitted by the order relation. The strict product bound excludes the pair of twos and leaves other prime squares under the membership test.",
+      "clause": "ordered-prime-factors",
+      "conclusion": "Under the remaining hypotheses, the conclusion specifies the factor in the larger position using the factor in the smaller position.",
+      "definitions": "A semiprime is the product of two primes, with multiplicity. The nondecreasing order identifies the smaller and larger factor positions.",
+      "dependencies": "The order is the natural number order, and natural prime factorization identifies the factor pair uniquely up to swapping the two entries.",
+      "hypotheses": "Prime is assumed for each factor, and the smaller position is required to be at most the larger position. The product is tested in the subsequent hypotheses.",
+      "nonvacuity": "The ordered pair of two and three satisfies both primality hypotheses and the ordering and gives a qualifying product listed in A306270.",
+      "quantifiers": "Both natural factors are universally quantified. Every semiprime has a prime factor pair that can be put in the required order.",
+      "scope_and_credit": "This is the ordered factor formulation of the semiprimes in Ordowski’s fourth comment. The ordering represents the same class of candidate products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence lists four, which is excluded by the strict inequality. The next listed member six also satisfies the strict bound and is a semiprime.",
+      "clause": "strict-cutoff-and-sequence-hypothesis",
+      "conclusion": "When the product meets both tests, the consequent identifies the second factor by the prescribed equality.",
+      "definitions": "The index tested for A306270 is the product of the two primes. Its membership uses the local definition anchored to the sequence name.",
+      "dependencies": "The target uses multiplication and comparison on natural numbers and invokes its local A306270 predicate on the product.",
+      "hypotheses": "Both the strict inequality above four and membership in A306270 must hold. They appear in Lean as hypotheses following primality and order.",
+      "nonvacuity": "Six belongs to the sequence as recorded in the archive and has the ordered prime factorization two times three, so the conjunction of hypotheses is realized.",
+      "quantifiers": "Every ordered natural prime pair is tested against the same product cutoff and A306270 membership hypotheses, with no upper bound.",
+      "scope_and_credit": "The strict lower bound is in Ordowski’s original conjecture. Eldar’s finite verification is historical evidence and places no upper bound on the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smaller prime is at least two, so the subtraction in the expression is exact and the result exceeds that prime.",
+      "clause": "forward-inclusion-as-factor-equality",
+      "conclusion": "The Lean equality yields the A190275 representation by substitution. Conversely, the A190275 representation of an eligible semiprime yields the same equality by uniqueness of the ordered prime factors.",
+      "definitions": "A190275 contains semiprimes of the stated product form. For a prime first factor the second factor exceeds it by the square of one less than the first factor. A semiprime product of two factors above one forces both factors to be prime.",
+      "dependencies": "The correspondence uses uniqueness of prime factorization and arithmetic of the factor expression. The Lean target locally defines its antecedent and uses the factor equality directly.",
+      "hypotheses": "The factor equality follows under the original antecedent of two primes in order whose product is above four and lies in A306270.",
+      "nonvacuity": "For the qualifying product six, the smaller factor is two and its square minus itself plus one is three, the larger factor.",
+      "quantifiers": "For each ordered pair satisfying the antecedent, the equality fixes the larger prime factor. The smaller prime factor supplies the parameter in the A190275 form.",
+      "scope_and_credit": "Ordowski posed the forward inclusion in the fourth comment. The reverse inclusion appears as a separate assertion in the cross-references, and the cited Trureturing declaration proves the forward implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c36d2a9e80d82ce850c2fcf88db54b35cbe67c2c82240ac78069a5d68c492eb",
+  "repository": "lean4human/L4H-20261210-161832-F682-ordowski-a306270-semiprime-classification",
+  "reviewer_operation": "site-review-Y_X7nXKZxOwXITfsr5AIjtXKcYGPop9pTacx5JbbTJk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fourth comment of A306270 poses a single universal forward inclusion for semiprimes strictly greater than four. The name field of that entry supplies compositeness, the universal coprime-base condition and the squared modulus. The linked name of A190275 supplies the semiprime factor form. Ordering the two primes represents every semiprime and makes that form equivalent to the frozen factor equality. The later comment gives a finite verification and the cross-references state the reverse inclusion. The frozen target covers the whole conjecture and the supplied source contains no independent open subquestion.",
+  "source_digest": "c7b5bc33bfe7f6d3d606eadedaa34de25f2abcf5de047bc4c033340e323cd5c3",
+  "target_id": "proposition"
+}
